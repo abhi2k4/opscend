@@ -7,11 +7,11 @@ export const PROVIDER_META: Record<string, { name: string; color: string }> = {
   vercel: { name: "Vercel", color: "var(--vercel)" },
   railway: { name: "Railway", color: "var(--railway)" },
   github: { name: "GitHub", color: "var(--github)" },
-  render: { name: "Render", color: "#7de2d1" },
-  fly: { name: "Fly.io", color: "#a78bfa" },
-  netlify: { name: "Netlify", color: "#5eead4" },
-  cloudflare: { name: "Cloudflare", color: "#f6a04d" },
-  aws: { name: "AWS", color: "#f5b544" },
+  render: { name: "Render", color: "var(--render)" },
+  fly: { name: "Fly.io", color: "var(--fly)" },
+  netlify: { name: "Netlify", color: "var(--netlify)" },
+  cloudflare: { name: "Cloudflare", color: "var(--cloudflare)" },
+  aws: { name: "AWS", color: "var(--aws)" },
 };
 
 export const providerName = (p: Provider) => PROVIDER_META[p]?.name ?? p;

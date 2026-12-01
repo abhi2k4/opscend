@@ -251,7 +251,7 @@ function ConnectDialog({ manifest: m, onClose, onDone }: { manifest: ProviderMan
   };
 
   return (
-    <motion.div className="fixed inset-0 z-[70] grid grid-cols-1 place-items-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <motion.div className="fixed inset-0 z-[70] grid grid-cols-1 place-items-center overflow-y-auto bg-[var(--scrim)] p-4 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <motion.form
         onSubmit={submit}
         role="dialog"
@@ -261,7 +261,7 @@ function ConnectDialog({ manifest: m, onClose, onDone }: { manifest: ProviderMan
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 8, scale: 0.98 }}
         transition={{ duration: 0.2 }}
-        className="panel w-full max-w-[460px] bg-surface p-5 shadow-[0_30px_100px_rgb(0_0_0/0.9)]"
+        className="panel w-full max-w-[460px] bg-surface p-5 shadow-[var(--shadow-pop)]"
       >
         <div className="flex items-center gap-3">
           <ProviderTile provider={m.provider} size={34} />

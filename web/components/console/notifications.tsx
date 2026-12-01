@@ -143,7 +143,7 @@ export function NotificationBell() {
             transition={{ duration: 0.16 }}
             role="dialog"
             aria-label="Notifications"
-            className="absolute right-0 top-10 z-50 w-[min(400px,calc(100vw-2rem))] origin-top-right overflow-hidden rounded-xl border border-line bg-surface shadow-[0_24px_80px_rgb(0_0_0/0.85)]"
+            className="absolute right-0 top-10 z-50 w-[min(400px,calc(100vw-2rem))] origin-top-right overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--shadow-pop)]"
           >
             <div className="flex h-10 items-center justify-between border-b border-line px-4">
               <span className="label-mono">Notifications{unread > 0 ? ` · ${unread} unread` : ""}</span>

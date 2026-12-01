@@ -33,4 +33,60 @@
   --vercel: #e6e1d6;
   --railway: #a195b8;
   --github: #8f97a1;
+  --render: #7de2d1;
+  --fly: #a78bfa;
+  --netlify: #5eead4;
+  --cloudflare: #f6a04d;
+  --aws: #f5b544;
+
+  /* Behind dialogs and under floating panels. */
+  --scrim: rgb(0 0 0 / 0.7);
+  --scrim-soft: rgb(0 0 0 / 0.42);
+  --shadow-pop: 0 24px 80px rgb(0 0 0 / 0.85);
+  /* Sherlog's plumage keeps its bone colour in both themes; only its outline changes. */
+  --sherlog-edge: transparent;
+}
+
+/*
+ * Light theme, for the console and the login page (the landing page stays dark).
+ * The same matte idea turned over: warm paper, charcoal ink, and status colours
+ * darkened until they read as text on paper. Set by lib/theme.tsx.
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f3f0e8;
+  --surface: #faf8f3;
+  --raised: #ece8de;
+  --line: #d9d4c7;
+  --line-soft: #e5e1d6;
+  --line-strong: #b3ad9e;
+  --raised-hover: #e3ded2;
+
+  --fg: #1c1b18;
+  --muted: #646056;
+  --faint: #8c8779;
+
+  --accent: #1c1b18;
+  --accent-ink: #faf8f3;
+  --signal: #c4441c;
+
+  --ok: #46773d;
+  --warn: #8a6508;
+  --err: #c4441c;
+  --info: #46647f;
+
+  --vercel: #1c1b18;
+  --railway: #6a5a8c;
+  --github: #57606a;
+  --render: #0f8f7c;
+  --fly: #6d4fd6;
+  --netlify: #0d8f83;
+  --cloudflare: #c96a10;
+  --aws: #b97a06;
+
+  --scrim: rgb(40 36 28 / 0.38);
+  --scrim-soft: rgb(40 36 28 / 0.26);
+  --shadow-pop: 0 18px 50px rgb(40 36 28 / 0.2);
+  --sherlog-edge: #b3ad9e;
 }

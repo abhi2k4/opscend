@@ -12,10 +12,12 @@ import {
   LogOut,
   Menu,
   MessageSquareText,
+  Moon,
   Rocket,
   Search,
   Siren,
   Sparkles,
+  Sun,
   Unplug,
   Webhook,
   X,
@@ -31,6 +33,7 @@ import { ProviderIcon, Wordmark } from "@/components/ui/provider";
 import { api, useApi } from "@/lib/api";
 import { cn, firstLine, shortSha } from "@/lib/format";
 import { API_DOCS_URL } from "@/lib/site";
+import { useTheme } from "@/lib/theme";
 import type { Deployment, Incident, SystemInfo, User } from "@/lib/types";
 import { NotificationBell } from "./notifications";
 import { SelfHostDialog } from "./self-host";
@@ -135,7 +138,7 @@ export function ConsoleShell({ children }: { children: ReactNode }) {
         <AnimatePresence>
           {drawer && (
             <>
-              <motion.div className="fixed inset-0 z-40 bg-black/70 md:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setDrawer(false)} />
+              <motion.div className="fixed inset-0 z-40 bg-[var(--scrim)] md:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setDrawer(false)} />
               <motion.aside
                 className="fixed inset-y-0 left-0 z-50 w-[260px] border-r border-line bg-surface md:hidden"
                 initial={{ x: -280 }}
@@ -166,6 +169,7 @@ export function ConsoleShell({ children }: { children: ReactNode }) {
               <Kbd className="max-sm:hidden">K</Kbd>
             </button>
             {canTour && <TourButton />}
+            <ThemeToggle />
             <NotificationBell />
             <a href={API_DOCS_URL} target="_blank" rel="noreferrer" className="hidden h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] text-muted hover:bg-raised hover:text-fg sm:inline-flex">
               <BookOpen size={13} /> API
@@ -193,6 +197,16 @@ export function ConsoleShell({ children }: { children: ReactNode }) {
       <AnimatePresence>{selfHost && <SelfHostDialog onClose={() => setSelfHost(false)} />}</AnimatePresence>
       </TourProvider>
     </ToastProvider>
+  );
+}
+
+function ThemeToggle() {
+  const [theme, toggle] = useTheme();
+  const label = theme === "light" ? "Switch to dark mode" : "Switch to light mode";
+  return (
+    <button onClick={toggle} title={label} aria-label={label} className="grid size-8 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-raised hover:text-fg">
+      {theme === "light" ? <Moon size={14} /> : <Sun size={14} />}
+    </button>
   );
 }
 
@@ -366,8 +380,8 @@ function Palette({ open, setOpen }: { open: boolean; setOpen: (o: boolean) => vo
       open={open}
       onOpenChange={setOpen}
       label="Command palette"
-      overlayClassName="fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm"
-      contentClassName="fixed left-1/2 top-[16vh] z-[90] w-[min(600px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-xl border border-line bg-surface shadow-[0_30px_100px_rgb(0_0_0/0.9)]"
+      overlayClassName="fixed inset-0 z-[80] bg-[var(--scrim)] backdrop-blur-sm"
+      contentClassName="fixed left-1/2 top-[16vh] z-[90] w-[min(600px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--shadow-pop)]"
     >
       <div className="flex items-center gap-2.5 border-b border-line px-3.5">
         <Search size={14} className="text-faint" />
