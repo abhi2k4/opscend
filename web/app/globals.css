@@ -85,10 +85,14 @@ body {
   scrollbar-color: var(--line) transparent;
 }
 
-:focus-visible {
-  outline: 1px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 2px;
+/* In the base layer so a field that draws its own focus state can opt out with
+   `outline-none`; unlayered, this rule would beat every utility. */
+@layer base {
+  :focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
 }
 
 button, [role="button"], a, summary {
@@ -184,12 +188,12 @@ button, [role="button"], a, summary {
   line-height: 1.65;
   tab-size: 2;
 }
-.tok-k { color: #c8a24a; }
-.tok-s { color: #8aa583; }
+.tok-k { color: var(--warn); }
+.tok-s { color: var(--ok); }
 .tok-c { color: var(--faint); }
 .tok-f { color: var(--fg); }
-.tok-n { color: #d4522a; }
-.tok-t { color: #8296a8; }
+.tok-n { color: var(--signal); }
+.tok-t { color: var(--info); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

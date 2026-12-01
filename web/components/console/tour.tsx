@@ -301,8 +301,8 @@ export function TourProvider({ children, autoStart }: { children: ReactNode; aut
 
 function Card({ title, children, actions, onClose }: { title: string; children: ReactNode; actions: ReactNode; onClose: () => void }) {
   return (
-    <motion.div className="fixed inset-0 z-[85] grid grid-cols-1 place-items-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <motion.div role="dialog" aria-modal aria-label={title} initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.22 }} className="panel w-full max-w-[460px] bg-surface p-5 shadow-[0_30px_100px_rgb(0_0_0/0.9)]">
+    <motion.div className="fixed inset-0 z-[85] grid grid-cols-1 place-items-center overflow-y-auto bg-[var(--scrim)] p-4 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      <motion.div role="dialog" aria-modal aria-label={title} initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.22 }} className="panel w-full max-w-[460px] bg-surface p-5 shadow-[var(--shadow-pop)]">
         <div className="flex items-start gap-3">
           <Sherlog size={48} />
           <div className="min-w-0 flex-1 pt-1 text-[16px] font-medium">{title}</div>
@@ -320,7 +320,7 @@ function Card({ title, children, actions, onClose }: { title: string; children: 
 /** Shown when the visitor wandered off mid-tour. */
 function Resume({ step, index, onGo, onStop }: { step: Step; index: number; onGo: () => void; onStop: () => void }) {
   return (
-    <div className="fixed inset-x-3 bottom-3 z-[60] mx-auto flex max-w-[420px] items-center gap-3 rounded-xl border border-[var(--line-strong)] bg-surface px-4 py-3 shadow-[0_20px_60px_rgb(0_0_0/0.7)] sm:left-auto sm:right-4 sm:mx-0">
+    <div className="fixed inset-x-3 bottom-3 z-[60] mx-auto flex max-w-[420px] items-center gap-3 rounded-xl border border-[var(--line-strong)] bg-surface px-4 py-3 shadow-[var(--shadow-pop)] sm:left-auto sm:right-4 sm:mx-0">
       <div className="min-w-0 flex-1">
         <div className="label-mono text-faint">
           Tour paused · {index + 1} of {STEPS.length}
@@ -396,7 +396,7 @@ function Pointer({ step, index, onNext, onBack, onStop }: { step: Step; index: n
         <div
           aria-hidden
           className="pointer-events-none fixed z-[55] rounded-xl border border-[var(--signal)] transition-all duration-300"
-          style={{ top: rect.top - PAD, left: rect.left - PAD, width: rect.width + PAD * 2, height: rect.height + PAD * 2, boxShadow: "0 0 0 9999px rgb(0 0 0 / 0.42), 0 0 0 4px color-mix(in oklab, var(--signal) 22%, transparent)" }}
+          style={{ top: rect.top - PAD, left: rect.left - PAD, width: rect.width + PAD * 2, height: rect.height + PAD * 2, boxShadow: "0 0 0 9999px var(--scrim-soft), 0 0 0 4px color-mix(in oklab, var(--signal) 22%, transparent)" }}
         />
       )}
       <motion.div
@@ -406,7 +406,7 @@ function Pointer({ step, index, onNext, onBack, onStop }: { step: Step; index: n
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.22 }}
-        className="fixed inset-x-3 bottom-3 z-[60] rounded-xl border border-[var(--line-strong)] bg-surface p-4 shadow-[0_20px_60px_rgb(0_0_0/0.75)] sm:inset-x-auto sm:bottom-auto sm:w-[360px]"
+        className="fixed inset-x-3 bottom-3 z-[60] rounded-xl border border-[var(--line-strong)] bg-surface p-4 shadow-[var(--shadow-pop)] sm:inset-x-auto sm:bottom-auto sm:w-[360px]"
         style={place ? { top: place.top, left: place.left } : window.innerWidth >= 640 ? { bottom: 16, right: 16 } : undefined}
       >
         <div className="flex items-center justify-between gap-3">

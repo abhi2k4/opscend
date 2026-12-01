@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/primitives";
 import { Wordmark } from "@/components/ui/provider";
 import { Sherlog } from "@/components/ui/sherlog";
 import { api, ApiError, useApi } from "@/lib/api";
+import { ThemeScope } from "@/lib/theme";
 import type { SystemInfo, User } from "@/lib/types";
 
 function LoginForm() {
@@ -85,6 +86,7 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <div className="relative grid min-h-dvh place-items-center overflow-hidden p-4">
+      <ThemeScope />
       <Suspense>
         <LoginForm />
       </Suspense>

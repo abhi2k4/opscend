@@ -48,7 +48,7 @@ export function Sherlog({
           <path d="M116 170v14m0 0-8 5m8-5 8 5" />
         </g>
         <g className="sherlog-body">
-          <path d="M100 62c33 0 54 24 54 58s-21 56-54 56-54-22-54-56 21-58 54-58z" fill="#e6e1d6" />
+          <path d="M100 62c33 0 54 24 54 58s-21 56-54 56-54-22-54-56 21-58 54-58z" fill="#e6e1d6" stroke="var(--sherlog-edge)" strokeWidth="1.5" />
           <path d="M58 118c2 22 12 36 26 40-16-2-32-14-32-36 0-6 2-9 6-4z" fill="#cfc9bb" />
           <path d="M56 112c0 26 12 42 30 46-22 0-36-16-36-40 0-8 3-10 6-6z" fill="#cfc9bb" />
           {/* deerstalker */}

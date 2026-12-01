@@ -50,7 +50,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, x: 24 }}
               transition={{ duration: 0.22 }}
-              className="pointer-events-auto flex items-start gap-3 rounded-xl border border-line bg-raised p-3 shadow-[0_16px_50px_rgb(0_0_0/0.7)]"
+              className="pointer-events-auto flex items-start gap-3 rounded-xl border border-line bg-raised p-3 shadow-[var(--shadow-pop)]"
             >
               {t.tone === "ok" ? <CircleCheck size={15} className="mt-0.5 shrink-0 text-ok" /> : <CircleAlert size={15} className="mt-0.5 shrink-0 text-err" />}
               <div className="min-w-0 flex-1">

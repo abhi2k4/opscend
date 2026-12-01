@@ -39,8 +39,8 @@ export function SelfHostDialog({ onClose, reason }: { onClose: () => void; reaso
   }, [onClose]);
 
   return (
-    <motion.div className="fixed inset-0 z-[90] grid grid-cols-1 place-items-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <motion.div role="dialog" aria-modal aria-label="Run Opscend yourself" initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.2 }} className="panel w-full max-w-[480px] bg-surface p-5 shadow-[0_30px_100px_rgb(0_0_0/0.9)]">
+    <motion.div className="fixed inset-0 z-[90] grid grid-cols-1 place-items-center overflow-y-auto bg-[var(--scrim)] p-4 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <motion.div role="dialog" aria-modal aria-label="Run Opscend yourself" initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.2 }} className="panel w-full max-w-[480px] bg-surface p-5 shadow-[var(--shadow-pop)]">
         <div className="flex items-start gap-3">
           <Sherlog size={44} />
           <div className="min-w-0 flex-1">
