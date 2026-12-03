@@ -85,7 +85,7 @@ Screenshots are from the [live demo](https://opscend.abhishekthormothe.in), whic
 ### With Docker
 
 ```bash
-cp .env.example .env        # set OPSCEND_SECRET_KEY, and GROQ_API_KEY or a self-hosted model
+cp .env.example .env        # set OPSCEND_SECRET_KEY, OPSCEND_ADMIN_PASSWORD, and GROQ_API_KEY or a self-hosted model
 docker compose up
 ```
 

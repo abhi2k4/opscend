@@ -13,7 +13,7 @@ import pytest
 import respx
 from cryptography.fernet import Fernet
 
-from app.core import crypto, db
+from app.core import crypto, db, login_guard
 from app.core import queue as queue_module
 from app.core.config import get_settings
 from app.core.time import utcnow
@@ -22,7 +22,7 @@ from app.ingest import normalizer, poller
 from app.models import Deployment, Integration, Service
 
 FIXTURES = Path(__file__).parent / "fixtures"
-ADMIN = {"email": "admin@opscend.local", "password": "opscend-dev"}
+ADMIN = {"email": "admin@opscend.local", "password": "test-admin-password"}
 SECRET_TOKEN = "vercel-secret-token-do-not-leak-9z8y"
 
 
@@ -31,6 +31,7 @@ def load_fixture(name: str) -> Any:
 
 
 def _clear_caches() -> None:
+    login_guard.reset()
     get_settings.cache_clear()
     db.reset_caches()
     crypto._fernet.cache_clear()
