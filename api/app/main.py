@@ -11,6 +11,7 @@ from app import __version__
 from app.core.config import get_settings
 from app.core.db import dispose_all, run_migrations, session_scope
 from app.core.logging import configure_logging
+from app.core.login_guard import check_admin_password
 from app.core.public_demo import tag_visitor
 from app.core.queue import init_queue
 from app.core.security import hash_password, verify_password
@@ -67,6 +68,7 @@ async def fail_orphaned_investigations() -> None:
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     configure_logging()
     settings = get_settings()
+    check_admin_password(settings)
     if settings.auto_migrate:
         await run_migrations()
     await ensure_admin()

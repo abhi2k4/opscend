@@ -1,4 +1,5 @@
-# Opscend, self-hosted:  cp .env.example .env  →  set OPSCEND_SECRET_KEY  →  docker compose up
+# Opscend, self-hosted:  cp .env.example .env  →  set OPSCEND_SECRET_KEY and OPSCEND_ADMIN_PASSWORD  →  docker compose up
+# Only the console (port 3000) is reachable from other machines; the rest listen on localhost.
 # Web UI on http://localhost:3000, API docs on http://localhost:8000/api/docs
 
 x-api-env: &api-env
@@ -39,7 +40,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000" # API docs for you only; the console reaches it inside Docker
     depends_on:
       postgres:
         condition: service_healthy
@@ -91,8 +92,8 @@ services:
     image: axllent/mailpit:latest
     profiles: ["mail"]
     ports:
-      - "8025:8025" # web inbox
-      - "1025:1025" # SMTP, for an API running outside Docker
+      - "127.0.0.1:8025:8025" # web inbox
+      - "127.0.0.1:1025:1025" # SMTP, for an API running outside Docker
 
   # A self-hosted model instead of Groq. Start it with:
   #   docker compose --profile ollama up -d ollama
@@ -108,7 +109,7 @@ services:
     volumes:
       - ollama:/root/.ollama
     ports:
-      - "11434:11434"
+      - "127.0.0.1:11434:11434"
 
 volumes:
   pgdata:

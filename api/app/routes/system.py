@@ -1,9 +1,10 @@
 """Public endpoints: liveness, system info and login."""
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlalchemy import select
 
 from app import __version__, models, schemas
+from app.core import login_guard
 from app.core.config import get_settings
 from app.core.public_demo import forbid_in_public_demo
 from app.core.security import (
@@ -44,14 +45,17 @@ async def system() -> schemas.SystemInfo:
 
 @router.post("/auth/login")
 async def login(
-    body: schemas.LoginRequest, response: Response, session: SessionDep
+    body: schemas.LoginRequest, request: Request, response: Response, session: SessionDep
 ) -> schemas.User:
     forbid_in_public_demo()  # nobody signs in there; everyone is already a guest
+    login_guard.check_allowed(request)
     user = await session.scalar(
         select(models.User).where(models.User.email == body.email.strip().lower())
     )
     if user is None or not verify_password(body.password, user.password_hash):
+        login_guard.record_failure(request)
         raise HTTPException(401, "Invalid email or password")
+    login_guard.record_success(request)
     settings = get_settings()
     response.set_cookie(
         SESSION_COOKIE,

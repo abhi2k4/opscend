@@ -11,7 +11,7 @@ from sqlalchemy import func, select
 
 from app.core.db import session_scope
 from app.models import Commit, Deployment, Incident, Integration, RawEvent, Service
-from tests.conftest import FIXTURES, SECRET_TOKEN, drain_jobs, load_fixture, make_service
+from tests.conftest import ADMIN, FIXTURES, SECRET_TOKEN, drain_jobs, load_fixture, make_service
 
 WEBHOOK_SECRET = "test-webhook-secret"
 
@@ -50,9 +50,7 @@ async def test_same_webhook_twice_makes_one_event_one_deployment_one_incident(an
         deployment = await session.scalar(select(Deployment))
         assert (deployment.status, deployment.external_id) == ("failed", "dpl_8mErrorBuild")
 
-    await anon_client.post(
-        "/api/auth/login", json={"email": "admin@opscend.local", "password": "opscend-dev"}
-    )
+    await anon_client.post("/api/auth/login", json=ADMIN)
     inspector = (await anon_client.get("/api/events")).json()
     assert [event["duplicate"] for event in inspector] == [True, True, False]  # newest first
     assert inspector[0]["source"] == "webhook"
